@@ -1,0 +1,180 @@
+/* ---------- Font (starter asset, variable weight axis) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-VariableFont_slnt,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens (style-guide.md + Figma) ---------- */
+:root {
+  --clr-green: hsl(75, 94%, 57%);
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-grey-700: hsl(0, 0%, 20%);
+  --clr-grey-800: hsl(0, 0%, 12%);
+  --clr-grey-900: hsl(0, 0%, 8%);
+
+  --ff-base: "Inter", sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-preset-1: 1.5rem; /* 24px */
+  --fs-preset-2: 0.875rem; /* 14px */
+  --lh-base: 1.5;
+
+  --space-50: 0.25rem; /* 4px */
+  --space-150: 0.75rem; /* 12px */
+  --space-200: 1rem; /* 16px */
+  --space-300: 1.5rem; /* 24px */
+  --space-500: 2.5rem; /* 40px */
+
+  --radius-card: 0.75rem; /* 12px */
+  --radius-button: 0.5rem; /* 8px */
+
+  /* Card padding: 24px on mobile, 40px from tablet up */
+  --card-padding: var(--space-300);
+}
+
+@media (min-width: 30em) {
+  :root {
+    --card-padding: var(--space-500);
+  }
+}
+
+/* ---------- Minimal reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Layout ---------- */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-family: var(--ff-base);
+  font-size: var(--fs-preset-2);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  color: var(--clr-white);
+  background-color: var(--clr-grey-900);
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: var(--space-300);
+}
+
+/* ---------- Profile card ---------- */
+.profile {
+  width: min(100%, 24rem); /* 384px */
+  display: grid;
+  justify-items: center;
+  gap: var(--space-300);
+  padding: var(--card-padding);
+  background-color: var(--clr-grey-800);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.profile__avatar {
+  border-radius: 50%;
+}
+
+.profile__header {
+  display: grid;
+  gap: var(--space-50);
+}
+
+.profile__name {
+  font-size: var(--fs-preset-1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+.profile__location {
+  color: var(--clr-green);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- Links ---------- */
+.profile__links,
+.profile__links ul {
+  width: 100%;
+}
+
+.profile__links ul {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.profile__link {
+  display: block;
+  padding: var(--space-150);
+  background-color: var(--clr-grey-700);
+  border-radius: var(--radius-button);
+  color: var(--clr-white);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.profile__link:hover,
+.profile__link:focus-visible {
+  background-color: var(--clr-green);
+  color: var(--clr-grey-700);
+}
+
+.profile__link:focus-visible {
+  outline: 2px solid var(--clr-green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__link {
+    transition: none;
+  }
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  padding: var(--space-300);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: var(--clr-green);
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid var(--clr-green);
+  outline-offset: 2px;
+}
