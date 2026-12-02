@@ -33,7 +33,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Avi-E-Koenig/social-links-profile)
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/social-links-profile-with-semantic-nav-variable-font-and-figma-tokens-_K_oNHifPN)
+- Repository: [GitHub](https://github.com/Avi-E-Koenig/social-links-profile)
 - Live Site URL: [avi-e-koenig.github.io/social-links-profile](https://avi-e-koenig.github.io/social-links-profile/)
 
 ## My process
